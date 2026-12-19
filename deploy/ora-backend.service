@@ -1,0 +1,37 @@
+[Unit]
+Description=ORA (Omni Risk Advisory) Django Backend
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/ORA/backend
+
+EnvironmentFile=/var/www/ORA/backend/.env
+Environment="PYTHONUNBUFFERED=1"
+
+ExecStart=/var/www/ORA/backend/venv/bin/gunicorn config.wsgi:application \
+    --bind 127.0.0.1:8026 \
+    --workers 3 \
+    --timeout 120 \
+    --access-logfile - \
+    --error-logfile -
+
+# Graceful worker reload on SIGHUP: in-flight requests finish, new workers
+# pick up the new code. Lets a code-only deploy avoid dropped connections.
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+
+Restart=always
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/ORA/backend/media /var/www/ORA/backend/staticfiles
+
+[Install]
+WantedBy=multi-user.target

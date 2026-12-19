@@ -1,0 +1,23 @@
+import mark from "../assets/ora-mark.png";
+import full from "../assets/ora-logo.png";
+
+// variant="mark"  -> icon only (header, footer, sign-in, register)
+// variant="full"  -> icon + OMNI RISK ADVISORY + tagline (hero / large areas)
+// onDark          -> puts the logo on a white tile so navy text stays readable
+export default function Logo({ variant = "mark", onDark = false, size = 44 }) {
+  if (variant === "full") {
+    return (
+      <span className={onDark ? "logo-tile logo-tile-full" : ""}>
+        <img src={full} alt="Omni Risk Advisory" className="logo-full" />
+      </span>
+    );
+  }
+  return (
+    <span
+      className={onDark ? "logo-tile" : "logo-plain"}
+      style={{ width: size, height: size }}
+    >
+      <img src={mark} alt="ORA" />
+    </span>
+  );
+}

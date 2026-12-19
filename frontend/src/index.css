@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  /* ORA brand palette, sampled from the logo lockup. */
+  --color-navy-50: #eef3fa;
+  --color-navy-100: #d6e1f1;
+  --color-navy-200: #a9bfdf;
+  --color-navy-300: #7295c6;
+  --color-navy-400: #3f679f;
+  --color-navy-500: #1f4679;
+  --color-navy-600: #143a68;
+  --color-navy-700: #0e2a51; /* logo navy */
+  --color-navy-800: #0a2041;
+  --color-navy-900: #08182f;
+  --color-navy-950: #050f1f;
+
+  --color-steel-50: #f1f6f7;
+  --color-steel-100: #dde9eb;
+  --color-steel-200: #bcd2d7;
+  --color-steel-300: #92b3bb;
+  --color-steel-400: #6b949e;
+  --color-steel-500: #4e7982; /* logo steel */
+  --color-steel-600: #3f626a;
+  --color-steel-700: #344f56;
+  --color-steel-800: #2c4147;
+  --color-steel-900: #26373c;
+
+  --color-gold-50: #fbf7ef;
+  --color-gold-100: #f4ecd8;
+  --color-gold-200: #e8d6ad;
+  --color-gold-300: #d9bc7d;
+  --color-gold-400: #c6a25a; /* logo gold */
+  --color-gold-500: #b48a44;
+  --color-gold-600: #966d37;
+  --color-gold-700: #78552f;
+
+  --color-forest-500: #24423c; /* logo tagline green */
+  --color-forest-600: #1c342f;
+
+  --color-action-400: #3b6fe0;
+  --color-action-500: #2456c7; /* primary CTA */
+  --color-action-600: #1c45a3;
+  --color-action-700: #173a88;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white text-navy-900 font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-action-500;
+  }
+
+  ::selection {
+    @apply bg-navy-700 text-white;
+  }
+}
+
+@layer components {
+  .ora-container {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .ora-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-action-500;
+  }
+
+  .ora-heading {
+    @apply font-semibold tracking-tight text-navy-900;
+  }
+
+  .ora-card {
+    @apply rounded-card border border-navy-100 bg-white p-6 shadow-sm
+           transition-shadow duration-200 hover:shadow-md;
+  }
+
+  .ora-label {
+    @apply block text-sm font-medium text-navy-800;
+  }
+
+  .ora-input {
+    @apply mt-1.5 block w-full rounded-lg border border-navy-200 bg-white px-3.5 py-2.5
+           text-sm text-navy-900 placeholder:text-steel-400
+           focus:border-action-500 focus:ring-2 focus:ring-action-500/20 focus:outline-none
+           disabled:cursor-not-allowed disabled:bg-navy-50;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* :root {
+  --navy: #0F2A52;
+  --teal: #4F7C85;
+  --gold: #C9A45C;
+  --header-bg: #F3F4F6;
+  --ink: #0F172A;
+  --footer-bg: #0A1A33;
+  --badge-dark: #1E2B40;
+  --badge-border: #33415A;
+  --muted: #A9B8D6;
+  --tagline: #8FA3BF;
+  --link: #5F86C7;
+  --menu-border: #A9C4E8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+---------- Header ----------
+.header {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--header-bg);
+  border-bottom: 1px solid #D9DCE1;
+}
+.header-brand { display: flex; align-items: center; gap: 16px; }
+.header-title { font-size: 24px; font-weight: 500; color: var(--ink); letter-spacing: -0.01em; }
+
+.menu-btn {
+  width: 48px; height: 40px;
+  display: grid; place-items: center;
+  background: transparent;
+  border: 1px solid var(--menu-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ---------- ORA badge ---------- */
+/* .badge {
+  display: grid; place-items: center;
+  color: #fff; font-weight: 700; letter-spacing: 0.04em;
+}
+.badge-sm { width: 44px; height: 44px; border-radius: 10px; background: var(--navy); font-size: 15px; }
+.badge-lg {
+  width: 64px; height: 64px; border-radius: 12px; font-size: 20px;
+  background: var(--badge-dark); border: 1px solid var(--badge-border);
+}
+
+---------- Logo section (image 1) ---------- */
+/* .logo-hero { background: #fff; display: grid; place-items: center; padding: 24px; }
+.logo-hero img { width: 100%; max-width: 640px; height: auto; } */
+
+/* ---------- Footer brand block (image 2) ---------- */
+/* .footer {
+  background: var(--footer-bg);
+  padding: 96px 24px 64px;
+  color: var(--muted);
+}
+.footer-brand { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+.footer-title { font-size: 24px; font-weight: 600; color: #fff; }
+.footer-tagline { font-size: 17px; color: var(--tagline); margin-top: 4px; }
+
+.footer-desc { font-size: 20px; line-height: 1.6; color: var(--muted); margin-bottom: 36px; }
+
+.footer-contact { font-size: 19px; line-height: 1.6; margin-bottom: 56px; }
+.footer-contact a { color: var(--link); text-decoration: none; }
+.footer-contact .dot { margin: 0 10px; color: #3D5A8C; } */
+
+/* .cap-heading {
+  font-size: 16px; font-weight: 600; color: #fff;
+  letter-spacing: 0.2em; margin-bottom: 32px;
+}
+.cap-list { list-style: none; display: grid; gap: 28px; }
+.cap-list a { font-size: 20px; color: var(--muted); text-decoration: none; }
+.cap-list a:hover { color: #fff; }
+
+/* ---------- Desktop ---------- */
+/* @media (min-width: 768px) {
+  .footer { padding: 96px 12vw 64px; }
+  .footer-desc { max-width: 640px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  } */
+/* } */ 
