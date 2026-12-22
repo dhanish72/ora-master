@@ -25,7 +25,6 @@ INSTALLED_APPS = [
     "corsheaders",
     "django_filters",
     "drf_spectacular",
-     "core",
 
     # local
     # apps.common holds no concrete models — it is installed for its shared
